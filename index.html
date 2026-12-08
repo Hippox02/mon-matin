@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mon matin</title>
+  <meta name="description" content="Ma journée en un coup d'œil : cours, priorités, échéances.">
+
+  <!-- Couleur de la barre du haut, selon le mode clair / sombre -->
+  <meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+
+  <!-- Réglages pour l'installation sur iPhone -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Mon matin">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="date" id="date"></p>
+      <h1 id="greeting">Bonjour</h1>
+    </div>
+    <button class="icon-btn" id="settings-btn" type="button" aria-label="Réglages">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm7.43-2.53c.04-.32.07-.64.07-.97s-.03-.66-.07-1l2.11-1.63a.5.5 0 0 0 .12-.64l-2-3.46a.5.5 0 0 0-.61-.22l-2.49 1a7.3 7.3 0 0 0-1.69-.98l-.38-2.65A.49.49 0 0 0 14 2h-4a.49.49 0 0 0-.49.42l-.38 2.65c-.61.25-1.17.58-1.69.98l-2.49-1a.5.5 0 0 0-.61.22l-2 3.46a.49.49 0 0 0 .12.64L4.57 11c-.04.34-.07.67-.07 1s.03.65.07.97l-2.11 1.66a.49.49 0 0 0-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.08.74 1.69.99l.38 2.65c.04.24.25.42.49.42h4c.24 0 .45-.18.49-.42l.38-2.65a7.4 7.4 0 0 0 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46a.5.5 0 0 0-.12-.64l-2.11-1.66Z"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <div id="carry"></div>
+
+    <section class="card" aria-labelledby="h-events">
+      <div class="card-head">
+        <h2 id="h-events">Aujourd'hui</h2>
+        <button class="add-btn" type="button" data-add="event" aria-label="Ajouter un cours ou rendez-vous">+</button>
+      </div>
+      <ul class="list" id="events"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="h-prios">
+      <div class="card-head">
+        <h2 id="h-prios">Mes 3 priorités</h2>
+        <span class="counter" id="prio-count"></span>
+      </div>
+      <ul class="list" id="priorities"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="h-deadlines">
+      <div class="card-head">
+        <h2 id="h-deadlines">Échéances</h2>
+        <button class="add-btn" type="button" data-add="deadline" aria-label="Ajouter une échéance">+</button>
+      </div>
+      <ul class="list" id="deadlines"></ul>
+    </section>
+  </main>
+
+  <button class="fab" id="fab" type="button" aria-label="Ajouter">
+    <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+  </button>
+
+  <!-- Le panneau qui s'ouvre depuis le bas pour ajouter / modifier -->
+  <dialog class="sheet" id="sheet" aria-label="Panneau"></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
